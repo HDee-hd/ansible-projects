@@ -1,0 +1,23 @@
+# task for worker
+
+---
+- name: Check if node is already joined
+  stat:
+    path: /etc/kubernetes/kubelet.conf
+  register: kubelet_conf
+
+- name: Copy join command from local machine
+  copy:
+    src: /tmp/kubernetes_join_command
+    dest: "{{ join_command_path }}"
+    mode: '0755'
+  when: not kubelet_conf.stat.exists
+
+- name: Join worker node to cluster
+  command: sh {{ join_command_path }}
+  when: not kubelet_conf.stat.exists
+
+- name: Remove join command file
+  file:
+    path: "{{ join_command_path }}"
+    state: absent

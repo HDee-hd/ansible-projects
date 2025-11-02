@@ -1,0 +1,26 @@
+# main file
+
+##########################################
+# Author: Hassan Dairo
+#
+# Date: 02 Nov 2025
+##########################################
+
+---
+- name: Setup Kubernetes Cluster
+  hosts: k8s_cluster
+  become: yes
+  roles:
+    - common
+
+- name: Configure Kubernetes Master
+  hosts: masters
+  become: yes
+  roles:
+    - k8s_master
+
+- name: Configure Kubernetes Workers
+  hosts: workers
+  become: yes
+  roles:
+    - k8s_worker

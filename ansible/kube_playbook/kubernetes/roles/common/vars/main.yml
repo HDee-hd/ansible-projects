@@ -1,0 +1,14 @@
+
+
+---
+k8s_packages:
+  - kubelet
+  - kubeadm
+  - kubectl
+
+required_packages:
+  - apt-transport-https
+  - ca-certificates
+  - curl
+  - gnupg
+  - software-properties-common
